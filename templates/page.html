@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block body_class %}page{% endblock %}
+{% block content %}{{ page.content | safe }}{% endblock %}

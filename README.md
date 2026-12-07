@@ -1,62 +1,43 @@
-# Personal site readme
+# tinabellvance.com
 
-This is a very simple instance of Bridgetown, meant to publish a personal website. There is a custom theme with a dark/light switch and responsive scss.
-
-This theme uses erb templating language to create the layout and vanilla JS.
-
-## Bridgetown General Table of Contents
-
-- [Prerequisites](#prerequisites)
-- [Install](#install)
-- [Development](#development)
-- [Commands](#commands)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
-
-## Prerequisites
-
-- [GCC](https://gcc.gnu.org/install/)
-- [Make](https://www.gnu.org/software/make/)
-- [Ruby](https://www.ruby-lang.org/en/downloads/)
-  - `>= 2.7`
-- [Bridgetown Gem](https://rubygems.org/gems/bridgetown)
-  - `gem install bridgetown -N`
-- [Node](https://nodejs.org)
-  - `>= 12`
-- [Yarn](https://yarnpkg.com)
-
-## Install
-
-```sh
-cd bridgetown-site-folder
-bundle install && yarn install
-```
-
-> Learn more: [Bridgetown Getting Started Documentation](https://www.bridgetownrb.com/docs/).
+A static site built with [Zola](https://www.getzola.org/) and hosted on GitHub Pages.
 
 ## Development
 
-To start your site in development mode, run `bin/bridgetown start` and navigate to [localhost:4000](https://localhost:4000/)!
-
-Use a [theme](https://github.com/topics/bridgetown-theme) or add some [plugins](https://www.bridgetownrb.com/plugins/) to get started quickly.
-
-### Commands
-
 ```sh
-# running locally
-bin/bridgetown start
-
-# build & deploy to production
-bin/bridgetown deploy
-
-# load the site up within a Ruby console (IRB)
-bin/bridgetown console
+brew install zola
+zola serve          # http://127.0.0.1:1111, reloads on change
+zola build          # writes the site to public/
 ```
 
-> Learn more: [Bridgetown CLI Documentation](https://www.bridgetownrb.com/docs/command-line-usage)
+## Layout
+
+| Path         | Contents                               |
+| ------------ | -------------------------------------- |
+| `content/`   | Pages and writings (Markdown)          |
+| `templates/` | Tera templates                         |
+| `sass/`      | Stylesheets                            |
+| `static/`    | Images and JavaScript, copied as is    |
+| `design/`    | Source artwork, not published          |
+| `zola.toml`  | Site settings                          |
+
+## Adding a writing
+
+Create `content/writings/my-title.md`. The filename becomes the URL.
+
+```yaml
+---
+title: "My title"
+date: 2026-01-31
+extra:
+  summary: Shown on the Writing page.
+---
+```
+
+Add `draft: true` to keep it unpublished. A future date does **not** hide a writing.
+
+Zola treats `{{`, `{%` and `{#` in Markdown as template syntax, including inside code blocks. Wrap such text in `{% raw %}` and `{% endraw %}`.
 
 ## Deployment
 
-You can deploy Bridgetown sites on hosts like Render or Vercel as well as traditional web servers by simply building and copying the output folder to your HTML root.
-
-> Read the [Bridgetown Deployment Documentation](https://www.bridgetownrb.com/docs/deployment) for more information.
+Pushing to `main` runs `.github/workflows/deploy.yml`. To upgrade Zola, change both `ZOLA_VERSION` and `ZOLA_SHA256` there.

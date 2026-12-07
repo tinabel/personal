@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ config.title }} | Writings</title>
+  <subtitle>{{ config.description }}</subtitle>
+  <link href="{{ feed_url | safe }}" rel="self" type="application/atom+xml" />
+  <link href="{{ config.base_url | safe }}/" rel="alternate" type="text/html" />
+  <updated>{{ last_updated | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</updated>
+  <id>{{ feed_url | safe }}</id>
+  <author><name>{{ config.title }}</name></author>
+  {% for page in pages %}
+  <entry>
+    <title>{{ page.title }}</title>
+    <link href="{{ page.permalink | safe }}" rel="alternate" type="text/html" />
+    <published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</published>
+    <updated>{% if page.updated %}{% set changed = page.updated %}{% else %}{% set changed = page.date %}{% endif %}{{ changed | date(format="%Y-%m-%dT%H:%M:%S%:z") }}</updated>
+    <id>{% if page.extra.feed_id %}{{ page.extra.feed_id }}{% else %}{{ page.permalink | safe }}{% endif %}</id>
+    <content type="html" xml:base="{{ page.permalink | safe }}">{{ page.content }}</content>
+  </entry>
+  {% endfor %}
+</feed>

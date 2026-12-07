@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock %}
+{% block body_class %}writing{% endblock %}
+{% block content %}
+<h1>{{ page.title }}</h1>
+
+<div class="published-date" aria-label="Published on {{ page.date | date(format='%B %d, %Y') }}" title="Publish Date">
+  {{ page.date | date(format="%B %d, %Y") }}
+</div>
+
+{{ page.content | safe }}
+{% endblock %}

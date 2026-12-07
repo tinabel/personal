@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ lang }}" class="theme--dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ config.title }}{% endblock %}</title>
+    <meta name="description" content="{{ config.description }}" />
+    <link type="application/atom+xml" rel="alternate" href="/atom.xml" title="{{ config.title }}" />
+    <link rel="icon" href="/images/favicon-white.ico" type="image/x-icon" />
+    <style>.hidden {display:none;}</style>
+    <link rel="stylesheet" href="{{ get_url(path='styles.css', cachebust=true) }}" />
+    <script type="module" src="{{ get_url(path='js/main.js', cachebust=true) }}"></script>
+  </head>
+  <body class="hidden {% block body_class %}default{% endblock %}">
+    <div class="container">
+      <div class="masthead">
+        {% include "_theme_toggle.html" %}
+        <header class="site-header">
+          <h1 class="site-name">
+            <a href="/">{{ config.title }}</a>
+          </h1>
+        </header>
+        {% include "_navigation.html" %}
+      </div>
+      <hr class="divider" />
+      <main class="main-content">
+        {% block content %}{% endblock %}
+      </main>
+      <hr class="bottom divider" />
+      {% include "_footer.html" %}
+    </div>
+  </body>
+</html>

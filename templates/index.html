@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}{{ config.title }}: {{ config.extra.tagline }}{% endblock %}
+{% block content %}{{ section.content | safe }}{% endblock %}

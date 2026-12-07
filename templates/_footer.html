@@ -1,0 +1,31 @@
+<footer class="footer">
+  <div class="footer-content">
+    <p>
+      <abbr title="copyright">&copy;</abbr>
+      {{ now() | date(format="%Y") }} by <a class="footer-author footer-email" href="mailto:{{ config.extra.email }}">
+          Tina Bell Vance
+        </a> 
+    </p>
+    <ul class="footer-socials">
+      <li class="footer-social">
+        <a href="mailto:{{ config.extra.email }}" class="footer-social-link">
+          {{ load_data(path="static/images/icons/email.svg", format="plain") | safe }}
+            <span class="footer-social-link-text">Email</span>
+        </a>
+      </li>
+      <li class="footer-social">
+        <a href="https://github.com/tinabel" class="footer-social-link" target="_blank" rel="noopener noreferrer">
+          {{ load_data(path="static/images/icons/github.svg", format="plain") | safe }}
+          <span class="footer-social-link-text">GitHub</span>
+        </a>
+      </li>
+      <li class="footer-social">
+        <a href="https://www.linkedin.com/in/tinabellvance" class="footer-social-link" target="_blank"
+          rel="noopener noreferrer">
+          {{ load_data(path="static/images/icons/linkedin.svg", format="plain") | safe }}
+          <span class="footer-social-link-text">LinkedIn</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</footer>

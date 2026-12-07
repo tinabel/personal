@@ -1,42 +1,10 @@
-# Bridgetown
+# Zola build output
+/public
+
+# Left over from the Bridgetown setup; safe to delete locally
+node_modules
 output
 .bridgetown-cache
-.bridgetown-metadata
-.bridgetown-webpack
-.routes.json
-.bridgetown-cache/**/*
 
-# Dependency folders
-node_modules
-bower_components
-vendor
-
-# Caches
-.sass-cache
-.npm
-.node_repl_history
-
-# Ignore bundler config.
-/.bundle
-
-# Ignore Byebug command history file.
-.byebug_history
-
-# dotenv environment variables file
 .env
-
-# Mac files
 .DS_Store
-
-# Yarn
-yarn-error.log
-yarn-debug.log*
-.pnp/
-.pnp.js
-# Yarn Integrity file
-.yarn-integrity
-.bridgetown-cache/frontend-bundling/manifest.json
-node_modules/.yarn-integrity
-
-# Local Netlify folder
-.netlify
